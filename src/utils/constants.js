@@ -1,5 +1,5 @@
-const APP_CONSTANT = "monukd01dev";
+const BLOG_BASE_URL = "https://codehelp-apis.vercel.app/api/get-blogs";
 
 export {
-    APP_CONSTANT
+    BLOG_BASE_URL
 }
