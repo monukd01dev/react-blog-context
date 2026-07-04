@@ -1,19 +1,24 @@
 import { useEffect } from "react"
-import { useParams, useNavigate } from "react-router"
+import { useParams, useNavigate,useSearchParams } from "react-router"
 import { useAppContext } from "../context/AppContext"
 import BlogCardShimmer from "../components/BlogCardShimmer"
 import BlogCard from "../components/BlogCard"
+import Pagination from "../components/Pagination"
 const TagPage = () => {
 
     const { tagName } = useParams()
-    const { post, isFetching, fetchPost, page } = useAppContext()
+    const [searchParams] = useSearchParams()
+    const { post, isFetching, fetchPost } = useAppContext()
     const navigate = useNavigate()
+    const currentPage = Number(searchParams.get('page')) || 1;
 
     useEffect(() => {
-        fetchPost(null, null, tagName)
-    }, [tagName, page])
+        fetchPost(null, null, tagName,currentPage)
+    }, [tagName, currentPage])
 
     return (
+        <>
+        <div className="max-w-300 mx-auto w-full grow py-3">
         <div className="max-w-2xl mx-auto p-2 flex flex-col gap-y-3 items-center">
             {
                 (isFetching) ?
@@ -32,6 +37,9 @@ const TagPage = () => {
                     </>
             }
         </div>
+        </div>
+        <Pagination/>
+        </>
     )
 }
 

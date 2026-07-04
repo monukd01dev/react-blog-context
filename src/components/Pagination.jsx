@@ -1,7 +1,24 @@
+import { useSearchParams } from "react-router"
 import { useAppContext } from "../context/AppContext"
 
 const Pagination = function () {
-    const { handleNext, handlePrev, totalPages, page } = useAppContext()
+    const { totalPages} = useAppContext()
+    const [searchParams,setSearchParams] = useSearchParams()
+    const currentPage = Number(searchParams.get('page')) || 1;
+    
+    const handleNext = () => {
+        if (currentPage < totalPages) {
+            // Ye seedha URL ko ?page=2 ya 3 kar dega
+            setSearchParams({ page: currentPage + 1 });
+        }
+    };
+
+    const handlePrev = () => {
+        if (currentPage > 1) {
+            // Ye seedha URL ko piche le jayega
+            setSearchParams({ page: currentPage - 1 });
+        }
+    };
 
     return (
 
@@ -10,26 +27,28 @@ const Pagination = function () {
                 <div className="space-x-2"> {/* space-x-2 gives a nice gap between the buttons */}
 
 
-                    <button
+                    {
+                        currentPage != 1 && <button
                         className="align-middle select-none font-sans font-bold text-center uppercase transition-all disabled:opacity-50 disabled:shadow-none disabled:pointer-events-none text-xs py-3 px-6 rounded-lg bg-gray-900 text-white shadow-md shadow-gray-900/10 hover:shadow-lg hover:shadow-gray-900/20 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none"
                         onClick={handlePrev}
-                        disabled={page === 1}
+                        disabled={currentPage === 1}
                     >
                         Previous
-                    </button>
+                    </button>}
 
 
-                    <button
+                    {
+                        currentPage < totalPages && <button
                         className="align-middle select-none font-sans font-bold text-center uppercase transition-all disabled:opacity-50 disabled:shadow-none disabled:pointer-events-none text-xs py-3 px-6 rounded-lg bg-gray-900 text-white shadow-md shadow-gray-900/10 hover:shadow-lg hover:shadow-gray-900/20 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none"
                         onClick={handleNext}
-                        disabled={page >= totalPages}
+                        disabled={currentPage >= totalPages}
                     >
                         Next
-                    </button>
+                    </button>}
 
                 </div>
                 <p className="font-semibold text-gray-700">
-                    Page {page} of {totalPages}
+                    Page {currentPage} of {totalPages}
                 </p>
             </div>
         </div>

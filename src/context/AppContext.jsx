@@ -5,30 +5,28 @@ const AppContext = createContext();
 
 const AppContextProvider = ({ children }) => {
 
-    const [page, setPage] = useState(1)
+
     const [post, setPost] = useState([])
     const [totalPages, setTotalPages] = useState(null)
     const [isFetching, setIsFetching] = useState(true)
 
-    async function fetchPost(blogId, categoryName, tagName) {
+    async function fetchPost(blogId, categoryName, tagName,pageNumber) {
         setIsFetching(true)
-        let url = `${BLOGS_BASE_URL}${page}`;
+        let url = `${BLOGS_BASE_URL}${pageNumber}`;
 
         if (categoryName) {
-            url = `${BLOGS_BASE_URL}${page}&category=${encodeURIComponent(categoryName)}`
+            url = `${BLOGS_BASE_URL}${pageNumber}&category=${encodeURIComponent(categoryName)}`
         } else if (tagName) {
-            url = `${BLOGS_BASE_URL}${page}&tag=${encodeURIComponent(tagName)}`
+            url = `${BLOGS_BASE_URL}${pageNumber}&tag=${encodeURIComponent(tagName)}`
         }
         try {
             const response = await fetch(url);
             const data = await response.json();
-            setPage(data.page)
             setPost(data.posts)
             setTotalPages(data.totalPages)
         }
         catch (error) {
             console.log("Something went wrong while fetching posts", error)
-            setPage(1)
             setPost([])
             setTotalPages(null)
         } finally {
@@ -37,32 +35,31 @@ const AppContextProvider = ({ children }) => {
 
     }
 
-    const handleNext = () => {
-        setPage(prev => {
-            if (prev < totalPages)
-                return prev + 1
-            return prev
-        })
+    // const handleNext = () => {
+    //     setPage(prev => {
+    //         if (prev < totalPages)
+    //             return prev + 1
+    //         return prev
+    //     })
 
-    }
-    const handlePrev = () => {
-        setPage(prev => {
-            if (prev === 1)
-                return prev
+    // }
+    // const handlePrev = () => {
+    //     setPage(prev => {
+    //         if (prev === 1)
+    //             return prev
 
-            return prev - 1
-        })
+    //         return prev - 1
+    //     })
 
-    }
+    // }
 
     const value = {
-        page,
         post,
         totalPages,
         isFetching,
-        fetchPost,
-        handleNext,
-        handlePrev
+        fetchPost
+        // handleNext,
+        // handlePrev
     }
 
     return (

@@ -30,6 +30,7 @@ const BlogPage = () => {
     }, [blogId])
 
     return (
+        <div className="max-w-300 mx-auto w-full grow py-3">
         <div className="max-w-2xl p-2 flex flex-col gap-y-3 items-center mx-auto">
 
             {
@@ -53,7 +54,7 @@ const BlogPage = () => {
 
 
         </div>
-
+</div>
     )
 }
 
