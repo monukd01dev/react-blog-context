@@ -1,51 +1,58 @@
 import { createContext, useContext, useState } from "react";
-import { BLOG_BASE_URL } from "../utils/constants";
+import {BLOGS_BASE_URL, BLOG_PAGE_BASE_URL} from "../utils/constants";
 
 const AppContext = createContext();
 
 const AppContextProvider = ({ children }) => {
 
-    const [page,setPage] = useState(1)
-    const [post,setPost] = useState([])
-    const [totalPages,setTotalPages] = useState(null)
-    const [isFetching,setIsFetching] = useState(true)
+    const [page, setPage] = useState(1)
+    const [post, setPost] = useState([])
+    const [totalPages, setTotalPages] = useState(null)
+    const [isFetching, setIsFetching] = useState(true)
 
-    async function fetchPost() {
+    async function fetchPost(blogId, categoryName, tagName) {
         setIsFetching(true)
-        try{
-            const response = await fetch(`${BLOG_BASE_URL}?page=${page}`);
+        let url = `${BLOGS_BASE_URL}${page}`;
+
+        if (categoryName) {
+            url = `${BLOGS_BASE_URL}${page}&category=${encodeURIComponent(categoryName)}`
+        } else if (tagName) {
+            url = `${BLOGS_BASE_URL}${page}&tag=${encodeURIComponent(tagName)}`
+        }
+        try {
+            const response = await fetch(url);
             const data = await response.json();
             setPage(data.page)
             setPost(data.posts)
             setTotalPages(data.totalPages)
         }
-        catch(error){
-            console.log("Something went wrong while fetching posts",error)
+        catch (error) {
+            console.log("Something went wrong while fetching posts", error)
             setPage(1)
             setPost([])
             setTotalPages(null)
-        }finally{
+        } finally {
             setIsFetching(false)
         }
-        
+
     }
 
     const handleNext = () => {
-        setPage(prev=>{
-            if(prev < totalPages)
-                return prev+1
+        setPage(prev => {
+            if (prev < totalPages)
+                return prev + 1
             return prev
         })
-        
+
     }
     const handlePrev = () => {
-        setPage(prev=>{
-            if(prev === 1)
+        setPage(prev => {
+            if (prev === 1)
                 return prev
 
-            return prev-1
+            return prev - 1
         })
-        
+
     }
 
     const value = {

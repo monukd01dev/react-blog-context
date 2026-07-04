@@ -1,6 +1,7 @@
 import Blog from "./components/Blog"
 import Pagination from "./components/Pagination"
-
+import { Route,Routes } from "react-router"
+import {BlogPage,TagPage,CategoryPage} from './pages'
 function App() {
   return (
     // Added flex and flex-col
@@ -13,7 +14,14 @@ function App() {
       </nav>
 
       <div className="max-w-300 mx-auto w-full grow py-3">
-        <Blog />
+        
+        {/* Here we do the configuration of our routes */}
+        <Routes>
+          <Route index  element={<Blog/>}/>
+          <Route path="/blog/:blogId" element={<BlogPage/>}/>
+          <Route path="/categories/:categoryName" element={<CategoryPage/>}/>
+          <Route path="/tags/:tagName" element={<TagPage/>}/>
+        </Routes>
       </div>
       <Pagination />
 

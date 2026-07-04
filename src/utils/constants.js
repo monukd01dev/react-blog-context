@@ -1,5 +1,8 @@
-const BLOG_BASE_URL = "https://codehelp-apis.vercel.app/api/get-blogs";
+const BLOGS_BASE_URL = "https://codehelp-apis.vercel.app/api/get-blogs?page=";
+const BLOG_PAGE_BASE_URL = "https://codehelp-apis.vercel.app/api/get-blog?blogId=";
+
 
 export {
-    BLOG_BASE_URL
+    BLOGS_BASE_URL,
+    BLOG_PAGE_BASE_URL
 }
