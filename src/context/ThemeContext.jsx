@@ -11,13 +11,13 @@ export const ThemeProvider = ({ children }) => {
     // Jab bhi 'theme' state change hogi, ye useEffect automatically chalega
     useEffect(() => {
         const root = document.documentElement; // Ye tera <html> tag hai
-        
+
         if (theme === 'dark') {
             root.classList.add('dark'); // HTML tag me class="dark" add kar dega
             localStorage.setItem('theme', 'dark'); // Agli baar aane ke liye browser me save kar liya
         } else {
             root.classList.remove('dark'); // HTML se dark hata diya
-            localStorage.setItem('theme', 'light'); 
+            localStorage.setItem('theme', 'light');
         }
     }, [theme]);
 

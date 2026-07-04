@@ -1,6 +1,7 @@
 import Blog from "./components/Blog"
 import Pagination from "./components/Pagination"
-
+import { Route,Routes,Navigate } from "react-router"
+import {BlogPage,TagPage,CategoryPage} from './pages'
 function App() {
   return (
     // Added flex and flex-col
@@ -12,10 +13,17 @@ function App() {
         </h1>
       </nav>
 
-      <div className="max-w-300 mx-auto w-full grow py-3">
-        <Blog />
-      </div>
-      <Pagination />
+      
+        
+        {/* Here we do the configuration of our routes */}
+        <Routes>
+          <Route path="/" element={<Navigate to="/blogs" replace />} />
+          <Route  path={'/blogs'}  element={<Blog/>}/>
+          <Route path="/blog/:blogId" element={<BlogPage/>}/>
+          <Route path="/categories/:categoryName" element={<CategoryPage/>}/>
+          <Route path="/tags/:tagName" element={<TagPage/>}/>
+        </Routes>
+
 
       {/* Footer will now ALWAYS sit at the bottom */}
       <footer className="w-full bg-gray-800 text-white text-center py-2">
