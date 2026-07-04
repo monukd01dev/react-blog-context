@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router"
 import { useAppContext } from "../context/AppContext"
 
 const Pagination = function () {
-    const { totalPages} = useAppContext()
+    const { totalPages,isFetching} = useAppContext()
     const [searchParams,setSearchParams] = useSearchParams()
     const currentPage = Number(searchParams.get('page')) || 1;
     
@@ -31,7 +31,7 @@ const Pagination = function () {
                         currentPage != 1 && <button
                         className="align-middle select-none font-sans font-bold text-center uppercase transition-all disabled:opacity-50 disabled:shadow-none disabled:pointer-events-none text-xs py-3 px-6 rounded-lg bg-gray-900 text-white shadow-md shadow-gray-900/10 hover:shadow-lg hover:shadow-gray-900/20 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none"
                         onClick={handlePrev}
-                        disabled={currentPage === 1}
+                        disabled={currentPage === 1 || isFetching}
                     >
                         Previous
                     </button>}
@@ -41,7 +41,7 @@ const Pagination = function () {
                         currentPage < totalPages && <button
                         className="align-middle select-none font-sans font-bold text-center uppercase transition-all disabled:opacity-50 disabled:shadow-none disabled:pointer-events-none text-xs py-3 px-6 rounded-lg bg-gray-900 text-white shadow-md shadow-gray-900/10 hover:shadow-lg hover:shadow-gray-900/20 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none"
                         onClick={handleNext}
-                        disabled={currentPage >= totalPages}
+                        disabled={currentPage >= totalPages || isFetching}
                     >
                         Next
                     </button>}
